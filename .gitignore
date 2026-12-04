@@ -1,0 +1,17 @@
+# PlatformIO
+.pio/
+.vscode/.browse.c_cpp.db*
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+.vscode/ipch
+
+# Capturas crudas y volcados binarios de entrenamiento
+data_dumps/
+*.bin
+*.raw
+
+# Sistema / Python local de volcado
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
