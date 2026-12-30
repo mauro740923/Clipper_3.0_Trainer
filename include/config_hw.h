@@ -56,7 +56,7 @@ constexpr uint8_t  PWM_RES_BITS     = 8;     // Resolución 0..255
 // ============================================================================
 constexpr uint8_t PIN_BTN_START  = 21;       // Inicio/Parada de captura (AJUSTAR SEGÚN KICAD)
 constexpr uint8_t PIN_BTN_MODE   = 47;       // Selección de perfil/calibración (AJUSTAR SEGÚN KICAD)
-constexpr uint8_t PIN_LED_STATUS = 48;       // LED de estado (o RGB integrado en YD-ESP32-S3)
+constexpr uint8_t PIN_LED_STATUS = 18;       // LED de estado
 
 // Constantes físicas de referencia (Clipper 3.0)
 constexpr float WHEEL_DIAMETER_MM    = 35.0f;

@@ -95,7 +95,7 @@ bool is_calibrated() {
     return s_calibrated;
 }
 
-void read_normalized_bars(uint16_t front_out[8], uint16_t rear_out[8], const TrainerParams &cfg) {
+bool read_normalized_bars(uint16_t front_out[8], uint16_t rear_out[8], const TrainerParams &cfg) {
     for (int i = 0; i < 8; ++i) {
         uint16_t rf = read_raw_channel(hw::MUX_CH_FRONT_BASE + i, cfg.mux_settle_us);
         uint16_t rr = read_raw_channel(hw::MUX_CH_REAR_BASE + i, cfg.mux_settle_us);
@@ -112,7 +112,9 @@ void read_normalized_bars(uint16_t front_out[8], uint16_t rear_out[8], const Tra
             front_out[i] = static_cast<uint16_t>(1000 - front_out[i]);
             rear_out[i]  = static_cast<uint16_t>(1000 - rear_out[i]);
         }
+        return true; // Línea invertida (blanca sobre negro)
     }
+    return false; // Línea normal (negra sobre blanco)
 }
 
 void fill_calibration_header(SessionHeader_t &hdr) {
@@ -121,6 +123,36 @@ void fill_calibration_header(SessionHeader_t &hdr) {
         hdr.cal_front_max[i] = s_front_max[i];
         hdr.cal_rear_min[i]  = s_rear_min[i];
         hdr.cal_rear_max[i]  = s_rear_max[i];
+    }
+}
+
+void set_calibration_tables(
+    const uint16_t front_min[8],
+    const uint16_t front_max[8],
+    const uint16_t rear_min[8],
+    const uint16_t rear_max[8],
+    bool calibrated
+) {
+    for (int i = 0; i < 8; ++i) {
+        s_front_min[i] = front_min[i];
+        s_front_max[i] = front_max[i];
+        s_rear_min[i]  = rear_min[i];
+        s_rear_max[i]  = rear_max[i];
+    }
+    s_calibrated = calibrated;
+}
+
+void get_calibration_tables(
+    uint16_t front_min[8],
+    uint16_t front_max[8],
+    uint16_t rear_min[8],
+    uint16_t rear_max[8]
+) {
+    for (int i = 0; i < 8; ++i) {
+        front_min[i] = s_front_min[i];
+        front_max[i] = s_front_max[i];
+        rear_min[i]  = s_rear_min[i];
+        rear_max[i]  = s_rear_max[i];
     }
 }
 
