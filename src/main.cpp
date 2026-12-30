@@ -331,7 +331,7 @@ void task_comms_ui(void *pvParameters) {
 } // namespace
 
 void setup() {
-    Serial.begin(921600);
+    Serial.begin(521100);
     delay(300);
 
     pinMode(hw::PIN_LED_STATUS, OUTPUT);

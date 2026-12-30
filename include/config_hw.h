@@ -54,7 +54,7 @@ constexpr uint8_t  PWM_RES_BITS     = 8;     // Resolución 0..255
 // ============================================================================
 // 5. INTERFAZ LOCAL (Pulsadores y LEDs de estado en cartucho/placa)
 // ============================================================================
-constexpr uint8_t PIN_BTN_START  = 21;       // Inicio/Parada de captura (AJUSTAR SEGÚN KICAD)
+constexpr uint8_t PIN_BTN_START  = 17;       // Inicio/Parada de captura (AJUSTAR SEGÚN KICAD)
 constexpr uint8_t PIN_BTN_MODE   = 47;       // Selección de perfil/calibración (AJUSTAR SEGÚN KICAD)
 constexpr uint8_t PIN_LED_STATUS = 18;       // LED de estado
 
